@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaPolke — навигатор товаров в магазинах</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header-spread">
+    <a href="mainpage.html" class="logo" aria-label="NaPolke — на главную">
+        <span class="logo-mark" aria-hidden="true">
+            <img src="img/logo.jpg" alt="">
+        </span>
+        <span class="logo-text">NaPolke</span>
+    </a>
+
+    <form class="header-search" id="headerSearchForm" role="search">
+        <input
+            type="search"
+            id="headerSearchInput"
+            class="header-search-input"
+            list="productsDatalist"
+            placeholder="Найти продукт"
+            aria-label="Поиск товара"
+            autocomplete="off"
+        >
+        <datalist id="productsDatalist">
+            <option value="Воздушная кукуруза, Супер Хрупер, со вкусом карамели, 175 грамм"></option>
+            <option value="Жевательный мармелад Бон Пари Веселые кошмарики, 75 грамм"></option>
+            <option value="Драже Красный пищевик VOt ЭttI Морские камешки с изюмом, 75 грамм"></option>
+            <option value="Корнишоны консервированные Mikado маринованные, 670 грамм"></option>
+            <option value="Сахарная вата Слигвайт 30 грамм"></option>
+            <option value="Десерт замороженный Бон Пари Банановое пюре с желе эскимо, 45грамм"></option>
+            <option value="«BabyFox», дубайский шоколад, шоколад"></option>
+        </datalist>
+        <button type="submit" class="header-search-btn">Найти</button>
+    </form>
+
+    <button type="button" class="scan-btn" id="scanProductBtn">
+    <svg class="scan-btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+        <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+        <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path>
+        <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+        <line x1="7" y1="12" x2="17" y2="12"></line>
+    </svg>
+    <span>Сканировать товар</span>
+</button>
+
+    <details class="slogan-dropdown">
+        <summary class="slogan-trigger">Сразу к нужной полке</summary>
+        <ul class="slogan-menu">
+            <li><a href="products.html">Продукты</a></li>
+            <li><a href="drinks.html">Напитки</a></li>
+        </ul>
+    </details>
+</header>
+
+    <main>
+        <section class="hero">
+            <h1>Найди нужный товар и точную полку в магазине рядом</h1>
+            <p>
+                <strong>NaPolke</strong> в реальном времени показывает, в каком магазине поблизости
+                есть конкретный товар, сколько штук осталось, актуальную цену
+                и прокладывает маршрут прямо до нужного стеллажа и полки.
+            </p>
+
+
+            
+            <div class="category-box">
+    <details class="dropdown">
+        <summary class="dropdown-btn">Выберите категорию</summary>
+        <ul class="dropdown-menu">
+            <li><a href="products.html">Продукты</a></li>
+            <li><a href="drinks.html">Напитки</a></li>
+        </ul>
+    </details>
+</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 NaPolke. prod. by Pchel</p>
+    </footer>
+
+    <div class="notice-modal" id="scanNoticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="scanNoticeTitle">
+    <div class="notice-dialog">
+        <div class="notice-badge" aria-hidden="true">⊞</div>
+        <h2 id="scanNoticeTitle">Сканер товаров</h2>
+        <p class="notice-text">Временно недоступно. Пока в работе</p>
+        <button type="button" class="notice-close-btn" id="closeScanNoticeBtn">Понятно</button>
+    </div>
+</div>
+
+
+
+    <script>
+    const productPages = [
+        { keywords: ["супер хрупер", "хрупер", "воздушная кукуруза"], url: "shruper.html" },
+        { keywords: ["веселые кошмарики", "кошмарики", "жевательный мармелад"], url: "bkoshmariki.html" },
+        { keywords: ["морские камешки", "камешки", "драже"], url: "drazhe.html" },
+        { keywords: ["корнишоны", "mikado"], url: "mkornishoni.html" },
+        { keywords: ["сахарная вата", "вата", "слигвайт"], url: "svata.html" },
+        { keywords: ["банановое пюре", "эскимо", "бон пари"], url: "mbonpari.html" },
+        { keywords: ["дубайский шоколад", "BabyFox", "шоколад"], url: "babyfox.html" },
+        { keywords: ["кислый", "леденец", "пятка"], url: "pyatka.html" },
+    ];
+
+    const searchForm = document.getElementById("headerSearchForm");
+    const searchInput = document.getElementById("headerSearchInput");
+
+    function goToProduct() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        const match = productPages.find(item =>
+            item.keywords.some(word => query.includes(word) || word.includes(query))
+        );
+
+        if (match) {
+            window.location.href = match.url;
+        } else {
+            alert("Товар не найден. Выберите продукт из списка подсказок.");
+        }
+    }
+
+    searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        goToProduct();
+    });
+
+    searchInput.addEventListener("change", goToProduct);
+
+
+     const scanBtn = document.getElementById("fakeScanBtn");
+    const noticeModal = document.getElementById("scanNoticeModal");
+    const closeNoticeBtn = document.getElementById("closeScanNoticeBtn");
+
+    scanBtn.addEventListener("click", () => {
+        noticeModal.hidden = false;
+        closeNoticeBtn.focus();
+    });
+
+    closeNoticeBtn.addEventListener("click", () => {
+        noticeModal.hidden = true;
+    });
+
+    noticeModal.addEventListener("click", (e) => {
+        if (e.target === noticeModal) {
+            noticeModal.hidden = true;
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !noticeModal.hidden) {
+            noticeModal.hidden = true;
+        }
+    });
+</script>
+
+<style>
+    .napolke-scan-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background-color: #FEF9C3;
+        color: #14532D;
+        border: 1.5px solid #FACC15;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(25, 107, 61, 0.12);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .napolke-scan-btn:hover {
+        background-color: #FEF08A;
+        border-color: #EAB308;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(25, 107, 61, 0.18);
+    }
+
+    .napolke-scan-btn:active {
+        transform: translateY(0);
+    }
+
+    .napolke-scan-btn svg {
+        flex-shrink: 0;
+        color: #196B3D;
+    }
+
+    .scan-wip-modal[hidden] {
+        display: none;
+    }
+
+    .scan-wip-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-color: rgba(18, 78, 43, 0.42);
+        backdrop-filter: blur(3px);
+    }
+
+    .scan-wip-dialog {
+        width: 100%;
+        max-width: 390px;
+        background-color: #FFFFFF;
+        border: 1px solid #DDF0E3;
+        border-radius: 22px;
+        padding: 22px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(18, 78, 43, 0.24);
+    }
+
+    .scan-wip-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+        text-align: left;
+    }
+
+    .scan-wip-header h2 {
+        margin: 0;
+        font-size: 18px;
+        color: #124E2B;
+    }
+
+    .scan-wip-close-btn {
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 999px;
+        background-color: #ECFDF3;
+        color: #196B3D;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease;
+    }
+
+    .scan-wip-close-btn:hover {
+        background-color: #DCFCE7;
+    }
+
+    .scan-wip-badge {
+        display: inline-block;
+        margin: 0 0 18px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background-color: #FEF9C3;
+        border: 1px solid #FACC15;
+        color: #14532D;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .scan-wip-ok-btn {
+        border: none;
+        background-color: #196B3D;
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 24px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(25, 107, 61, 0.18);
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .scan-wip-ok-btn:hover {
+        background-color: #124E2B;
+        transform: translateY(-1px);
+    }
+</style>
+
+<div class="scan-wip-modal" id="scanWipModal" hidden role="dialog" aria-modal="true" aria-labelledby="scanWipModalTitle">
+    <div class="scan-wip-dialog">
+        <div class="scan-wip-header">
+            <h2 id="scanWipModalTitle">Сканер товара</h2>
+            <button type="button" class="scan-wip-close-btn" id="closeScanWipModalBtn" aria-label="Закрыть окно">✕</button>
+        </div>
+        <p class="scan-wip-badge">Временно недоступно. Пока в работе.</p>
+        <div>
+            <button type="button" class="scan-wip-ok-btn" id="confirmScanWipModalBtn">Понятно</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const btn =
+            document.getElementById("scanProductBtn") ||
+            Array.from(document.querySelectorAll("button, a")).find((el) =>
+                el.textContent.toLowerCase().includes("сканировать")
+            );
+
+        const modal = document.getElementById("scanWipModal");
+        const closeBtn = document.getElementById("closeScanWipModalBtn");
+        const okBtn = document.getElementById("confirmScanWipModalBtn");
+
+        function openScanWipModal(e) {
+            if (e) e.preventDefault();
+            modal.hidden = false;
+            okBtn.focus();
+        }
+
+        function closeScanWipModal() {
+            modal.hidden = true;
+        }
+
+        if (btn) {
+            btn.classList.add("napolke-scan-btn");
+            btn.innerHTML = `
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+                    <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+                    <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path>
+                    <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+                    <line x1="7" y1="12" x2="17" y2="12"></line>
+                </svg>
+                <span>Сканировать товар</span>
+            `;
+            btn.addEventListener("click", openScanWipModal);
+        }
+
+        closeBtn.addEventListener("click", closeScanWipModal);
+        okBtn.addEventListener("click", closeScanWipModal);
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) {
+                closeScanWipModal();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !modal.hidden) {
+                closeScanWipModal();
+            }
+        });
+    })();
+</script>
+
+
+
+
+</body>
+</html>
